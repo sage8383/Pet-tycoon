@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>Pet Tycoon</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+<div id="app">
+  <!-- HUD -->
+  <div id="hud">
+    <div class="hud-item">💰 <span id="coins">0</span></div>
+    <div class="hud-item">💎 <span id="gems">0</span></div>
+    <div class="hud-item">🏃 <span id="speed">1.0x</span></div>
+    <div class="hud-item" id="floor-info">🏢 Этаж 1/1</div>
+  </div>
+
+  <!-- Мир -->
+  <div id="world">
+    <canvas id="game-canvas"></canvas>
+    
+    <!-- Мини-карта -->
+    <div id="minimap">
+      <canvas id="minimap-canvas" width="200" height="80"></canvas>
+    </div>
+
+    <!-- Контекстное меню -->
+    <div id="ctx-menu" class="hidden"></div>
+
+    <!-- Уведомления -->
+    <div id="toast" class="hidden"></div>
+
+    <!-- Панель питомца -->
+    <div id="pet-panel" class="hidden">
+      <div id="pet-panel-content"></div>
+    </div>
+
+    <!-- Кнопки действий -->
+    <div id="actions">
+      <button id="btn-track">🏃 Дорожка</button>
+      <button id="btn-floor">🏢 Этаж</button>
+      <button id="btn-bat">🏏 Бита</button>
+      <button id="btn-pets">🐾 Питомцы</button>
+    </div>
+  </div>
+
+  <!-- Модалка -->
+  <div id="modal" class="hidden">
+    <div id="modal-content"></div>
+  </div>
+</div>
+<script src="game.js"></script>
+</body>
+</html>
