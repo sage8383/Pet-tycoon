@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Pet Tycoon 3D</title>
+<link rel="stylesheet" href="style.css">
+<!-- Подключаем Three.js напрямую (без importmap) -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body>
+<div id="app">
+  <!-- GUI -->
+  <div id="ui-top">
+    <div class="money-pill">💰 <span id="coins">0</span></div>
+  </div>
+
+  <!-- Инвентарь (справа снизу) -->
+  <div id="inventory">
+    <div class="inv-slot" id="inv-egg">🥚</div>
+    <div class="inv-slot" id="inv-bat">🏏</div>
+  </div>
+
+  <!-- Меню (справа по центру) -->
+  <div id="side-menu">
+    <button id="btn-floor" class="menu-btn">🏢</button>
+    <button id="btn-track" class="menu-btn">🏃</button>
+    <button id="btn-pets" class="menu-btn">🐾</button>
+  </div>
+
+  <!-- Зона джойстика (слева) -->
+  <div id="joy-zone">
+    <div id="joy-base"></div>
+    <div id="joy-stick"></div>
+  </div>
+
+  <!-- Зона свайпа камеры (справа) -->
+  <div id="cam-zone"></div>
+
+  <!-- Уведомления -->
+  <div id="toast" class="hidden"></div>
+
+  <!-- Модалка -->
+  <div id="modal" class="hidden"><div id="modal-content"></div></div>
+</div>
+<script src="game.js"></script>
+</body>
+</html>
