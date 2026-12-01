@@ -1,0 +1,14 @@
+{
+  "name": "slither-tg",
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "ws": "^8.18.0",
+    "better-sqlite3": "^11.3.0"
+  }
+}
