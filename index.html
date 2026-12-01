@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Steal a Pet 3D</title>
+    <style>
+        body { margin: 0; overflow: hidden; background: #87ceeb; font-family: 'Arial', sans-serif; user-select: none; touch-action: none; }
+        
+        /* HUD */
+        #ui-top { position: absolute; top: 10px; width: 100%; text-align: center; pointer-events: none; z-index: 10; }
+        .money { background: rgba(0,0,0,0.6); color: #fff; padding: 8px 20px; border-radius: 20px; font-size: 22px; font-weight: bold; display: inline-block; border: 2px solid rgba(255,255,255,0.3); }
+        
+        /* Джойстик (слева) */
+        #joy-zone { position: absolute; bottom: 30px; left: 30px; width: 120px; height: 120px; border-radius: 50%; background: rgba(0,0,0,0.2); border: 2px solid rgba(255,255,255,0.5); z-index: 20; touch-action: none; }
+        #joy-stick { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 60px; height: 60px; border-radius: 50%; background: rgba(200,200,200,0.8); border: 2px solid white; pointer-events: none; }
+        
+        /* Инвентарь (справа) */
+        #inventory { position: absolute; bottom: 30px; right: 30px; display: flex; flex-direction: column; gap: 10px; z-index: 10; }
+        .inv-slot { width: 60px; height: 60px; border-radius: 12px; background: rgba(0,0,0,0.5); border: 2px solid rgba(255,255,255,0.4); display: flex; align-items: center; justify-content: center; font-size: 30px; position: relative; }
+        .inv-slot.active { border-color: #4aff4a; box-shadow: 0 0 10px #4aff4a; }
+        .inv-badge { position: absolute; top: -5px; right: -5px; background: #ff3333; color: white; font-size: 14px; width: 22px; height: 22px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; }
+
+        /* Кнопки действий (Бита, Магазин) */
+        #action-btn { position: absolute; bottom: 30px; right: 110px; width: 70px; height: 70px; border-radius: 50%; background: rgba(255,100,100,0.8); border: 3px solid white; font-size: 30px; color: white; display: none; align-items: center; justify-content: center; z-index: 20; }
+        #shop-btn { position: absolute; top: 20px; left: 20px; background: #4aff4a; color: black; font-weight: bold; padding: 10px 15px; border-radius: 8px; border: 2px solid black; font-size: 16px; z-index: 10; cursor: pointer; }
+
+        /* Модалки */
+        #toast { position: absolute; top: 60px; width: 100%; text-align: center; color: white; font-weight: 900; font-size: 24px; text-shadow: 2px 2px 0 #000, -1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000; pointer-events: none; z-index: 30; transition: opacity 0.3s; }
+        #modal { position: absolute; inset: 0; background: rgba(0,0,0,0.7); display: none; align-items: center; justify-content: center; z-index: 100; }
+        #modal-content { background: #2a2a3a; padding: 20px; border-radius: 16px; color: white; width: 85%; max-width: 350px; text-align: center; border: 4px solid #555; max-height: 80vh; overflow-y: auto; }
+        #modal-content h2 { color: #4aff4a; margin-top: 0; text-shadow: 1px 1px 0 #000; }
+        #modal-content button { padding: 12px; margin-top: 10px; background: #4a4aff; border: 2px solid #222; color: white; border-radius: 8px; font-weight: bold; cursor: pointer; width: 100%; font-size: 16px; text-shadow: 1px 1px 0 #000; }
+        #modal-content button:active { background: #3a3add; }
+        .modal-row { display: flex; justify-content: space-between; margin: 8px 0; font-size: 14px; border-bottom: 1px solid #444; padding-bottom: 4px; }
+        
+        /* Пет в меню */
+        .pet-item { background: #444; padding: 10px; border-radius: 8px; margin-bottom: 5px; display: flex; justify-content: space-between; align-items: center; border: 2px solid #666; }
+        .hidden { display: none !important; }
+    </style>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body>
+    <div id="ui-top"><div class="money">💰 <span id="coin-text">0</span></div></div>
+    <div id="toast"></div>
+    
+    <button id="shop-btn">🛒 Магазин</button>
+
+    <div id="inventory">
+        <div class="inv-slot" id="slot-bat">🏏</div>
+        <div class="inv-slot" id="slot-egg">🥚<span class="inv-badge hidden" id="badge-egg">0</span></div>
+    </div>
+    
+    <button id="action-btn">🏏</button>
+
+    <div id="joy-zone"><div id="joy-stick"></div></div>
+    <div id="modal"><div id="modal-content"></div></div>
+    
+    <script src="game.js"></script>
+</body>
+</html>
