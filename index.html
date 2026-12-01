@@ -1,39 +1,349 @@
+
 <!doctype html>
 <html lang="ru">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no" />
+  <meta charset="utf-8">
+  <meta name="viewport"
+    content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+
   <title>Slither TG</title>
+
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
+
   <style>
-    html,body{margin:0;height:100%;overflow:hidden;background:#0b0f14;font-family:system-ui,sans-serif;color:#fff}
-    canvas{display:block;width:100%;height:100%;touch-action:none}
-    #hud{position:fixed;top:8px;left:8px;font-size:12px;opacity:.85;pointer-events:none;z-index:2}
-    #menu{position:fixed;inset:0;display:flex;flex-direction:column;gap:10px;align-items:center;justify-content:center;background:rgba(5,8,12,.92);z-index:3}
-    #menu button{padding:14px 40px;border:0;border-radius:12px;background:#1f6feb;color:#fff;font-size:16px;font-weight:600;min-width:220px}
-    #menu button:active{transform:scale(.97)}
-    #death{position:fixed;inset:0;display:flex;flex-direction:column;gap:10px;align-items:center;justify-content:center;background:rgba(20,0,0,.85);z-index:4}
-    #death button{padding:14px 40px;border:0;border-radius:12px;background:#e5484d;color:#fff;font-size:16px;font-weight:600}
-    .hidden{display:none!important}
-    #top{position:fixed;top:8px;right:8px;font-size:12px;background:rgba(0,0,0,.4);padding:8px 12px;border-radius:8px;z-index:2;max-width:200px}
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #080b10;
+      font-family: system-ui, sans-serif;
+      color: white;
+    }
+
+    canvas#c {
+      position: fixed;
+      inset: 0;
+      display: block;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+    }
+
+    button, select, input {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    #hud {
+      position: fixed;
+      top: 12px;
+      left: 12px;
+      font-size: 13px;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    #top {
+      position: fixed;
+      top: 12px;
+      right: 12px;
+      padding: 10px;
+      border-radius: 10px;
+      background: rgba(0,0,0,.5);
+      font-size: 12px;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .screen {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 24px;
+      background: rgba(5,8,13,.97);
+      z-index: 3;
+      overflow-y: auto;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    h1 {
+      font-size: 40px;
+      font-weight: 900;
+      margin: 0 0 30px;
+      letter-spacing: 1px;
+    }
+
+    .menu-btn {
+      width: min(100%, 340px);
+      min-height: 64px;
+      margin: 7px;
+      border: none;
+      border-radius: 18px;
+      background: #216ee8;
+      color: white;
+      font-size: 23px;
+      font-weight: 800;
+      transition: transform .12s;
+    }
+
+    .menu-btn:active {
+      transform: scale(.96);
+    }
+
+    #death {
+      z-index: 4;
+      background: rgba(12,5,8,.95);
+    }
+
+    #death h2 {
+      color: #ff6262;
+      font-size: 34px;
+      margin: 0 0 12px;
+    }
+
+    #death-info {
+      color: #c4cbd5;
+      margin-bottom: 20px;
+    }
+
+    #skin-menu {
+      z-index: 5;
+      justify-content: flex-start;
+      padding-top: max(25px, env(safe-area-inset-top));
+      padding-bottom: max(25px, env(safe-area-inset-bottom));
+    }
+
+    .skin-panel {
+      width: min(100%, 440px);
+      padding: 22px;
+      border-radius: 24px;
+      background: #151c27;
+      border: 1px solid #303b4b;
+    }
+
+    .skin-panel h2 {
+      margin: 0 0 18px;
+      text-align: center;
+      font-size: 27px;
+    }
+
+    .skin-preview {
+      display: block;
+      width: 100%;
+      height: 150px;
+      background: #080d15;
+      border: 1px solid #344154;
+      border-radius: 16px;
+      margin-bottom: 22px;
+    }
+
+    .skin-label {
+      display: block;
+      margin: 16px 0 8px;
+      font-size: 14px;
+      color: #c5d0df;
+      font-weight: 700;
+    }
+
+    #skin-type {
+      width: 100%;
+      padding: 13px;
+      border: 1px solid #39485d;
+      border-radius: 12px;
+      background: #0c121c;
+      color: white;
+      font-size: 16px;
+    }
+
+    .color-row {
+      display: flex;
+      gap: 12px;
+    }
+
+    .color-box {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .color-box input {
+      display: block;
+      width: 100%;
+      height: 55px;
+      padding: 4px;
+      border: 1px solid #39485d;
+      border-radius: 12px;
+      background: #0c121c;
+    }
+
+    .skin-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 24px;
+    }
+
+    .skin-actions button {
+      min-height: 53px;
+      border: none;
+      border-radius: 13px;
+      color: white;
+      font-size: 17px;
+      font-weight: 800;
+    }
+
+    #skin-apply {
+      background: #216ee8;
+    }
+
+    #skin-back {
+      background: #394353;
+    }
+
+    @media (max-height: 650px) {
+      #skin-menu {
+        justify-content: flex-start;
+      }
+
+      .skin-preview {
+        height: 110px;
+      }
+
+      .skin-panel {
+        padding: 15px;
+      }
+    }
   </style>
 </head>
+
 <body>
+
   <canvas id="c"></canvas>
+
   <div id="hud" class="hidden"></div>
   <div id="top" class="hidden"></div>
-  <div id="menu">
-    <h1 style="margin:0 0 8px">SLITHER TG</h1>
-    <button id="btn-offline">ОФЛАЙН</button>
-    <button id="btn-skins">СКИНЫ</button>
-    <button id="btn-top">ТОП ИГРОКОВ</button>
+
+  <!-- Главное меню -->
+  <div id="menu" class="screen">
+
+    <h1>SLITHER TG</h1>
+
+    <button class="menu-btn" id="btn-offline">
+      ОФЛАЙН
+    </button>
+
+    <button class="menu-btn" id="btn-skins">
+      СКИНЫ
+    </button>
+
+    <button class="menu-btn" id="btn-top">
+      ТОП ИГРОКОВ
+    </button>
+
   </div>
-  <div id="death" class="hidden">
-    <h2 style="margin:0">Вы погибли</h2>
+
+  <!-- Редактор скинов -->
+  <div id="skin-menu" class="screen hidden">
+
+    <div class="skin-panel">
+
+      <h2>РЕДАКТОР СКИНОВ</h2>
+
+      <canvas
+        id="skin-preview"
+        class="skin-preview"
+        width="600"
+        height="220">
+      </canvas>
+
+      <label class="skin-label" for="skin-type">
+        ТИП СКИНА
+      </label>
+
+      <select id="skin-type">
+        <option value="solid">Обычный</option>
+        <option value="gradient">Градиент</option>
+        <option value="rainbow">Радужный</option>
+        <option value="glow">Светящийся</option>
+      </select>
+
+      <div class="color-row">
+
+        <div class="color-box">
+          <label class="skin-label" for="skin-color1">
+            ОСНОВНОЙ ЦВЕТ
+          </label>
+
+          <input
+            type="color"
+            id="skin-color1"
+            value="#44ddff">
+        </div>
+
+        <div class="color-box">
+          <label class="skin-label" for="skin-color2">
+            ВТОРОЙ ЦВЕТ
+          </label>
+
+          <input
+            type="color"
+            id="skin-color2"
+            value="#ff44aa">
+        </div>
+
+      </div>
+
+      <div class="skin-actions">
+
+        <button id="skin-apply">
+          СОХРАНИТЬ И ИСПОЛЬЗОВАТЬ
+        </button>
+
+        <button id="skin-back">
+          НАЗАД
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- Экран смерти -->
+  <div id="death" class="screen hidden">
+
+    <h2>ВЫ ПОГИБЛИ!</h2>
+
     <div id="death-info"></div>
-    <button id="btn-respawn">ИГРАТЬ СНОВА</button>
-    <button id="btn-menu" style="background:#444">В МЕНЮ</button>
+
+    <button class="menu-btn" id="btn-respawn">
+      ИГРАТЬ СНОВА
+    </button>
+
+    <button
+      class="menu-btn"
+      id="btn-menu"
+      style="background:#394353">
+      ВЫЙТИ В МЕНЮ
+    </button>
+
   </div>
+
   <script type="module" src="./src/main.js"></script>
+
 </body>
 </html>
