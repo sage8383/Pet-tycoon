@@ -1,9 +1,10 @@
+
 <!doctype html>
 <html lang="ru">
 <head>
   <meta charset="utf-8">
   <meta name="viewport"
-    content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+    content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 
   <title>Slither TG</title>
 
@@ -16,12 +17,23 @@
 
     html, body {
       margin: 0;
+      padding: 0;
       width: 100%;
       height: 100%;
       overflow: hidden;
+      overscroll-behavior: none;
+      touch-action: none;
       background: #080b10;
       font-family: system-ui, sans-serif;
       color: white;
+      position: fixed;
+      inset: 0;
+    }
+
+    body {
+      -webkit-user-select: none;
+      user-select: none;
+      -webkit-touch-callout: none;
     }
 
     canvas#c {
@@ -31,10 +43,13 @@
       width: 100%;
       height: 100%;
       touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
     }
 
     button, select, input {
       font: inherit;
+      touch-action: manipulation;
     }
 
     button {
@@ -74,6 +89,8 @@
       background: rgba(5,8,13,.97);
       z-index: 3;
       overflow-y: auto;
+      overscroll-behavior: contain;
+      touch-action: pan-y;
     }
 
     .hidden {
@@ -149,6 +166,7 @@
       border: 1px solid #344154;
       border-radius: 16px;
       margin-bottom: 22px;
+      touch-action: none;
     }
 
     .skin-label {
@@ -236,9 +254,7 @@
   <div id="hud" class="hidden"></div>
   <div id="top" class="hidden"></div>
 
-  <!-- Главное меню -->
   <div id="menu" class="screen">
-
     <h1>SLITHER TG</h1>
 
     <button class="menu-btn" id="btn-offline">
@@ -252,14 +268,10 @@
     <button class="menu-btn" id="btn-top">
       ТОП ИГРОКОВ
     </button>
-
   </div>
 
-  <!-- Редактор скинов -->
   <div id="skin-menu" class="screen hidden">
-
     <div class="skin-panel">
-
       <h2>РЕДАКТОР СКИНОВ</h2>
 
       <canvas
@@ -281,16 +293,12 @@
       </select>
 
       <div class="color-row">
-
         <div class="color-box">
           <label class="skin-label" for="skin-color1">
             ОСНОВНОЙ ЦВЕТ
           </label>
 
-          <input
-            type="color"
-            id="skin-color1"
-            value="#44ddff">
+          <input type="color" id="skin-color1" value="#44ddff">
         </div>
 
         <div class="color-box">
@@ -298,16 +306,11 @@
             ВТОРОЙ ЦВЕТ
           </label>
 
-          <input
-            type="color"
-            id="skin-color2"
-            value="#ff44aa">
+          <input type="color" id="skin-color2" value="#ff44aa">
         </div>
-
       </div>
 
       <div class="skin-actions">
-
         <button id="skin-apply">
           СОХРАНИТЬ И ИСПОЛЬЗОВАТЬ
         </button>
@@ -315,16 +318,11 @@
         <button id="skin-back">
           НАЗАД
         </button>
-
       </div>
-
     </div>
-
   </div>
 
-  <!-- Экран смерти -->
   <div id="death" class="screen hidden">
-
     <h2>ВЫ ПОГИБЛИ!</h2>
 
     <div id="death-info"></div>
@@ -339,27 +337,38 @@
       style="background:#394353">
       ВЫЙТИ В МЕНЮ
     </button>
-
   </div>
 
   <script>
-window.addEventListener('error', function(e) {
-  const box = document.createElement('div');
-  box.style.cssText =
-    'position:fixed;z-index:9999;top:10px;left:10px;' +
-    'right:10px;background:#900;color:white;padding:15px;' +
-    'font:14px monospace;white-space:pre-wrap;';
-  box.textContent = 'ОШИБКА JS: ' +
-    (e.message || e.target?.src || 'Неизвестная ошибка');
-  document.body.appendChild(box);
-});
+    window.addEventListener('error', function(e) {
+      const box = document.createElement('div');
 
-window.addEventListener('unhandledrejection', function(e) {
-  alert('ОШИБКА PROMISE: ' + e.reason);
-});
-</script>
+      box.style.cssText =
+        'position:fixed;z-index:9999;top:10px;left:10px;' +
+        'right:10px;background:#900;color:white;padding:15px;' +
+        'font:14px monospace;white-space:pre-wrap;';
 
-<script type="module" src="./src/main.js"></script>
+      box.textContent = 'ОШИБКА JS: ' +
+        (e.message || e.target?.src || 'Неизвестная ошибка');
+
+      document.body.appendChild(box);
+    });
+
+    window.addEventListener('unhandledrejection', function(e) {
+      alert('ОШИБКА PROMISE: ' + e.reason);
+    });
+
+    if (window.Telegram?.WebApp) {
+      Telegram.WebApp.ready();
+      Telegram.WebApp.expand();
+
+      if (Telegram.WebApp.disableVerticalSwipes) {
+        Telegram.WebApp.disableVerticalSwipes();
+      }
+    }
+  </script>
+
+  <script type="module" src="./src/main.js"></script>
 
 </body>
 </html>
